@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ward Information - MakhandaHub</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Additional Ward-specific styles -->
+    <style>
+        .ward-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .ward-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border-light);
+            border-radius: var(--border-radius-card);
+            padding: 24px;
+            transition: all var(--transition);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .ward-card:hover {
+            border-color: var(--accent-orange);
+            box-shadow: var(--glow-orange-soft);
+            transform: translateY(-3px);
+        }
+
+        .ward-card h3 {
+            color: var(--accent-orange);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 10px;
+        }
+
+        .ward-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .area-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .area-tag {
+            background: rgba(204, 85, 0, 0.1);
+            border: 1px solid rgba(204, 85, 0, 0.3);
+            color: var(--accent-orange);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .area-tag:hover {
+            background: var(--accent-orange);
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- HEADER -->
+    <!-- ============================================ -->
+    <header class="top-header">
+        <div class="brand">
+            <img src="pictures/Screenshot 2026-09-07 at 15.49.44.png" alt="Makhanda Connect Logo" class="brand-logo">
+            <span>MAKHANDAHUB</span>
+        </div>
+      
+        <div id="google_translate_element"></div> 
+    <script type="text/javascript"> 
+
+    function googleTranslateElementInit() { 
+      new google.translate.TranslateElement({ 
+        pageLanguage: 'en', 
+        // 'xh' is the language code for isiXhosa 
+        includedLanguages: 'en,xh,af',  
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay: false 
+      }, 'google_translate_element'); 
+    } 
+    </script> 
+     <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+        <div class="auth-buttons" id="auth-buttons">
+            <!-- Default content, replaced by JavaScript -->
+            <a href="signin.html" class="btn btn-outline btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="UserRegform.html" class="btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> Register</a>
+        </div>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- NAVIGATION BAR -->
+    <!-- ============================================ -->
+    <nav class="main-nav">
+        <a href="index.php">Home</a>
+        <a href="reportIncidents.php">Report Fault</a>
+        <a href="displayReports.php">Track Tickets</a>
+        <a href="notices.html">Notices</a>
+        <a href="wardinfo.html" class="active">Wards</a>
+        <a href="wardsummary.php">Ward Summary</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="aboutus.html">About Us</a>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- MAIN CONTENT -->
+    <!-- ============================================ -->
+    <div class="container report-page">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.php">Home</a> <span>/</span> <span style="color: var(--text-muted);">Ward Information</span>
+        </div>
+
+        <!-- Page Heading -->
+        <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 8px;">Ward Boundaries & Communities</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem;">
+            View the official ward breakdown for Makhanda and the wider Makana Municipality.
+        </p>
+
+        <!-- Ward Areas Grid -->
+        <div class="ward-details-grid">
+
+            <!-- WARD 1 -->
+            <div class="ward-card">
+                <h3>Ward 1</h3>
+                <p>Mainly rural/outlying parts around Makhanda; includes rural settlements and farms.</p>
+                <div class="area-list">
+                    <span class="area-tag">Rural Settlements</span>
+                    <span class="area-tag">Farms</span>
+                </div>
+            </div>
+
+            <!-- WARD 2 -->
+            <div class="ward-card">
+                <h3>Ward 2</h3>
+                <p>Parts of the eastern township area.</p>
+                <div class="area-list">
+                    <span class="area-tag">Joza</span>
+                    <span class="area-tag">Nceme/Ncame</span>
+                    <span class="area-tag">Nampondo</span>
+                </div>
+            </div>
+
+            <!-- WARD 3 -->
+            <div class="ward-card">
+                <h3>Ward 3</h3>
+                <p>A large part of the established/central western side.</p>
+                <div class="area-list">
+                    <span class="area-tag">Oatlands</span>
+                    <span class="area-tag">Oatlands Valley</span>
+                    <span class="area-tag">Joza</span>
+                </div>
+            </div>
+
+            <!-- WARD 4 -->
+            <div class="ward-card">
+                <h3>Ward 4</h3>
+                <p>Parts of the central/eastern township area, plus surrounding rural land.</p>
+                <div class="area-list">
+                    <span class="area-tag">Tantyi</span>
+                    <span class="area-tag">Rural Land</span>
+                </div>
+            </div>
+
+            <!-- WARD 5 -->
+            <div class="ward-card">
+                <h3>Ward 5</h3>
+                <p>Areas and parts of the eastern township.</p>
+                <div class="area-list">
+                    <span class="area-tag">Joza</span>
+                    <span class="area-tag">Ncame/Nampondo</span>
+                </div>
+            </div>
+
+            <!-- WARD 6 -->
+            <div class="ward-card">
+                <h3>Ward 6</h3>
+                <p>Surrounding township areas.</p>
+                <div class="area-list">
+                    <span class="area-tag">Nceme/Ncame</span>
+                    <span class="area-tag">Nampondo</span>
+                </div>
+            </div>
+
+            <!-- WARD 7 -->
+            <div class="ward-card">
+                <h3>Ward 7</h3>
+                <p>Surrounding eastern Makhanda communities.</p>
+                <div class="area-list">
+                    <span class="area-tag">Tantyi</span>
+                </div>
+            </div>
+
+            <!-- WARD 8 -->
+            <div class="ward-card">
+                <h3>Ward 8</h3>
+                <p>Eastern Makhanda township communities.</p>
+                <div class="area-list">
+                    <span class="area-tag">Parts of Xolani</span>
+                    <span class="area-tag">Tantyi</span>
+                </div>
+            </div>
+
+            <!-- WARD 9 -->
+            <div class="ward-card">
+                <h3>Ward 9</h3>
+                <p>Surrounding eastern communities.</p>
+                <div class="area-list">
+                    <span class="area-tag">Hlalani</span>
+                    <span class="area-tag">Eluxolweni</span>
+                </div>
+            </div>
+
+            <!-- WARD 10 -->
+            <div class="ward-card">
+                <h3>Ward 10</h3>
+                <p>Surrounding eastern township areas.</p>
+                <div class="area-list">
+                    <span class="area-tag">Tantyi</span>
+                    <span class="area-tag">Xolani</span>
+                </div>
+            </div>
+
+            <!-- WARD 11 -->
+            <div class="ward-card">
+                <h3>Ward 11</h3>
+                <p>Nearby communities.</p>
+                <div class="area-list">
+                    <span class="area-tag">Hlalani</span>
+                    <span class="area-tag">Eluxolweni</span>
+                </div>
+            </div>
+
+            <!-- WARD 12 -->
+            <div class="ward-card">
+                <h3>Ward 12</h3>
+                <p>Mainly rural/outlying areas rather than the main built-up Makhanda.</p>
+                <div class="area-list">
+                    <span class="area-tag">Rural Areas</span>
+                    <span class="area-tag">Outlying Farms</span>
+                </div>
+            </div>
+
+            <!-- WARD 13 -->
+            <div class="ward-card">
+                <h3>Ward 13</h3>
+                <p>Surrounding eastern Makhanda areas.</p>
+                <div class="area-list">
+                    <span class="area-tag">Vukani</span>
+                </div>
+            </div>
+
+            <!-- WARD 14 -->
+            <div class="ward-card">
+                <h3>Ward 14</h3>
+                <p>Primarily located outside the central Makhanda urban area.</p>
+                <div class="area-list">
+                    <span class="area-tag">Alicedale</span>
+                    <span class="area-tag">Seven Fountains</span>
+                    <span class="area-tag">Rural Areas</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- A Simpler Way to Picture Makhanda -->
+        <div class="wireframe-panel" style="margin-top: 30px;">
+            <div class="wireframe-panel-header">
+                <h3>A Simpler Way to Picture Makhanda</h3>
+            </div>
+            <div class="wireframe-panel-body">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                    
+                    <div>
+                        <h4 style="color: var(--text-dark); margin-bottom: 10px;">Western/Central Makhanda</h4>
+                        <div class="area-list">
+                            <span class="area-tag">Oatlands</span>
+                            <span class="area-tag">Oatlands Valley</span>
+                            <span class="area-tag">West Hill</span>
+                            <span class="area-tag">Central Grahamstown/Makhanda</span>
+                            <span class="area-tag">Rhodes University Area</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 style="color: var(--text-dark); margin-bottom: 10px;">Eastern Makhanda / Township</h4>
+                        <div class="area-list">
+                            <span class="area-tag">Joza</span>
+                            <span class="area-tag">Nceme/Ncame</span>
+                            <span class="area-tag">Nampondo</span>
+                            <span class="area-tag">Tantyi</span>
+                            <span class="area-tag">Xolani</span>
+                            <span class="area-tag">Hlalani</span>
+                            <span class="area-tag">Eluxolweni</span>
+                            <span class="area-tag">Vukani</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 style="color: var(--text-dark); margin-bottom: 10px;">Outside Makhanda</h4>
+                        <div class="area-list">
+                            <span class="area-tag">Alicedale</span>
+                            <span class="area-tag">Riebeek East</span>
+                            <span class="area-tag">Salem</span>
+                            <span class="area-tag">Sidbury</span>
+                            <span class="area-tag">Seven Fountains</span>
+                            <span class="area-tag">Rural Farms</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============================================ -->
+    <!-- FOOTER -->
+    <!-- ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <img src="pictures/Screenshot 2026-09-07 at 15.49.44.png" alt="Makhanda Connect Logo" class="brand-logo" style="margin-bottom: 15px;">
+                    <p style="color: #aaa; max-width: 220px;">Connecting citizens with local government</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <a href="index.php">Home</a>
+                    <a href="reportIncidents.html">Report Fault</a>
+                    <a href="displayReports.php">Track Tickets</a>
+                    <a href="notices.html" style="color: var(--accent-orange);">Notices</a>
+                    <a href="wardinfo.html" style="color: var(--accent-orange);">Wards</a>
+                </div>
+                <div>
+                    <h4>Emergency Contacts</h4>
+                    <a href="#"><i class="fas fa-tint"></i> Water: 080 123 4567</a>
+                    <a href="#"><i class="fas fa-bolt"></i> Electricity: 080 765 4321</a>
+                    <a href="#"><i class="fas fa-trash-alt"></i> Sanitation: 080 222 3333</a>
+                    <a href="#"><i class="fas fa-sms"></i> SMS: 31373</a>
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Makana Local Municipality. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- AUTH CHECK (Uses check_session.php) -->
+    <!-- ============================================ -->
+    <script>
+        // Check if the user is logged in (using the backend)
+        fetch('check_session.php')
+            .then(response => response.text())
+            .then(status => {
+                const authButtons = document.getElementById('auth-buttons');
+                
+                if (status === 'logged_in') {
+                    // User is logged in - Show LOG OUT button
+                    authButtons.innerHTML = `
+                        <a href="backToMenu.php" class="btn btn-primary btn-sm"><i class="fas fa-sign-out-alt"></i> Menu</a>
+                        <a href="logout.php" class="btn btn-primary btn-sm"><i class="fas fa-sign-out-alt"></i> LOG OUT</a>
+                    `;
+                } else {
+                    // User is logged out - Show LOGIN / REGISTER
+                    authButtons.innerHTML = `
+                        <a href="signin.html" class="btn btn-outline btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+                        <a href="UserRegform.html" class="btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> Register</a>
+                    `;
+                }
+            });
+    </script>
+
+</body>
+</html>

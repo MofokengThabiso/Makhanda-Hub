@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - MakhandaHub</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* ============================================
+           ABOUT US - UNIFORM STYLES (Matches other pages)
+           ============================================ */
+        .about-container {
+            max-width: 1280px; /* Matches Home/Contact page width */
+            margin: 0 auto;
+            padding: 30px 24px 50px; /* Matches .homepage-dashboard */
+        }
+
+        /* --- HERO SECTION (Compact) --- */
+        .about-hero {
+            position: relative; /* For overlay */
+            text-align: center;
+            padding: 70px 20px; /* Increased padding for background effect */
+            margin-bottom: 40px;
+            border-radius: var(--border-radius-card);
+            background: var(--bg-light);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--glow-orange-soft);
+            overflow: hidden; /* Keeps logo inside */
+        }
+
+        /* The Faded Logo Background */
+        .about-logo-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            background-image: url('pictures/Screenshot 2026-09-07 at 15.49.44.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.08; /* Makes logo very faint */
+            z-index: 1;
+            pointer-events: none; /* Allows clicking through */
+        }
+
+        /* Dark overlay to ensure text pops over the logo */
+        .about-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.8) 100%);
+            z-index: 2;
+        }
+
+        /* Text is above the overlay */
+        .about-hero-content {
+            position: relative;
+            z-index: 3;
+        }
+
+        .about-pill {
+            display: inline-block;
+            background: rgba(204, 85, 0, 0.15);
+            border: 1px solid var(--accent-orange);
+            color: var(--accent-orange);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .about-hero h1 {
+            font-size: 2rem; /* Matches other h2 headings */
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .about-hero h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .about-hero p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* --- MISSION / VISION / VALUES CARDS --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px; /* Matches wireframe-grid-4 gap */
+            margin-bottom: 40px;
+        }
+
+        .about-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border-light);
+            border-radius: var(--border-radius-card);
+            padding: 30px; /* Matches .panel padding */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: all var(--transition);
+        }
+
+        .about-card:hover {
+            border-color: var(--accent-orange);
+            box-shadow: var(--glow-orange-soft);
+            transform: translateY(-3px); /* Subtle hover */
+        }
+
+        .about-card i {
+            font-size: 2rem;
+            color: var(--accent-orange);
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(204, 85, 0, 0.4));
+        }
+
+        .about-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .about-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* --- HOW IT WORKS (Process) --- */
+        .how-it-works {
+            background: var(--bg-light);
+            border: 1px solid var(--border-light);
+            border-radius: var(--border-radius-card);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .how-it-works h2, .features-section h2 {
+            color: var(--text-dark);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+            border-left: none;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            position: relative;
+            gap: 20px;
+        }
+
+        /* The subtle Orange Connecting Line */
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 12%;
+            right: 12%;
+            height: 2px;
+            background: var(--accent-orange);
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            transition: transform var(--transition);
+        }
+
+        .step:hover {
+            transform: translateY(-3px);
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-gray);
+            border: 2px solid var(--accent-orange);
+            color: var(--accent-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 15px;
+            box-shadow: var(--glow-orange-soft);
+        }
+
+        .step i {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .step h4 {
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .step p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            max-width: 200px;
+            margin: 0 auto;
+        }
+
+        /* --- NEW FEATURE CARDS --- */
+        .features-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border-light);
+            border-radius: var(--border-radius-card);
+            padding: 30px;
+            transition: all var(--transition);
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent-orange);
+            box-shadow: var(--glow-orange-soft);
+            transform: translateY(-3px);
+        }
+
+        .feature-card i {
+            font-size: 2.2rem;
+            color: var(--accent-orange);
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* --- CTA SECTION --- */
+        .cta-section {
+            background: var(--bg-light);
+            border: 1px solid var(--border-light);
+            border-radius: var(--border-radius-card);
+            padding: 40px;
+            text-align: center;
+            box-shadow: var(--glow-orange-soft);
+            margin-bottom: 40px;
+        }
+
+        .cta-section h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .cta-section p {
+            color: var(--accent-orange);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- SCROLL ANIMATIONS --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .steps::before {
+                display: none; /* Hide line on tablet */
+            }
+        }
+
+        @media (max-width: 700px) {
+            .steps {
+                grid-template-columns: 1fr;
+            }
+            .cta-section { padding: 30px; }
+            .cta-section h2 { font-size: 1.5rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fade-in {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body> 
+  
+    <!-- ============================================ -->
+    <!-- HEADER -->
+    <!-- ============================================ -->
+    <header class="top-header">
+        <div class="brand">
+            <img src="pictures/Screenshot 2026-09-07 at 15.49.44.png" alt="Makhanda Connect Logo" class="brand-logo">
+            <span>MAKHANDAHUB</span>
+        </div>
+        <div id="google_translate_element"></div> 
+    <script type="text/javascript"> 
+
+    function googleTranslateElementInit() { 
+      new google.translate.TranslateElement({ 
+        pageLanguage: 'en', 
+        // 'xh' is the language code for isiXhosa 
+        includedLanguages: 'en,xh,af',  
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay: false 
+      }, 'google_translate_element'); 
+    } 
+    </script> 
+     <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+        <div class="auth-buttons" id="auth-buttons">
+            <!-- Default content, replaced by JavaScript -->
+            <a href="signin.html" class="btn btn-outline btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="UserRegform.html" class="btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> Register</a>
+        </div>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- NAVIGATION BAR -->
+    <!-- ============================================ -->
+    <nav class="main-nav">
+        <a href="index.php">Home</a>
+        <a href="reportIncidents.php">Report Fault</a>
+        <a href="trackTickets.html">Track Tickets</a>
+        <a href="notices.html">Notices</a>
+        <a href="wardinfo.html">Wards</a>
+        <a href="wardsummary.php">Ward Summary</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="aboutus.html" class="active">About Us</a>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- MAIN CONTENT -->
+    <!-- ============================================ -->
+    <div class="about-container">
+
+        <!-- 1. HERO / INTRODUCTION (With Transparent Logo Background) -->
+        <section class="about-hero">
+            <!-- Faded MakhandaHub Logo Background -->
+            <div class="about-logo-bg"></div>
+            <!-- Dark Overlay to make text readable -->
+            <div class="about-hero-overlay"></div>
+            
+            <div class="about-hero-content">
+                <span class="about-pill">CITIZENS • COMMUNITY • MUNICIPALITY</span>
+                <h1>About MakhandaHub</h1>
+                <h2>Building a more connected Makhanda.</h2>
+                <p>Technology that gives residents a stronger voice and makes municipal services more transparent.</p>
+            </div>
+        </section>
+
+        <!-- 2. MISSION / VISION / VALUES -->
+        <div class="about-grid fade-in">
+            <div class="about-card">
+                <i class="fas fa-bullseye"></i>
+                <h3>Our Mission</h3>
+                <p>To empower residents by providing a simple, accessible, and reliable platform to report municipal issues, track their progress, and stay informed about community developments.</p>
+            </div>
+
+            <div class="about-card">
+                <i class="fas fa-eye"></i>
+                <h3>Our Vision</h3>
+                <p>To create a smarter, more connected Makhanda where every citizen has a voice, and municipal services are delivered efficiently and transparently.</p>
+            </div>
+
+            <div class="about-card">
+                <i class="fas fa-handshake"></i>
+                <h3>Our Values</h3>
+                <p>We believe in transparency, accountability, community empowerment, and the power of digital technology to improve local governance and quality of life for everyone.</p>
+            </div>
+        </div>
+
+        <!-- 3. HOW MAKHANDAHUB WORKS -->
+        <section class="how-it-works fade-in">
+            <h2>How MakhandaHub Works</h2>
+            <div class="steps">
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <i class="fas fa-user-plus"></i>
+                    <h4>Register / Login</h4>
+                    <p>Create your free account to access the platform.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h4>Report a Fault</h4>
+                    <p>Report municipal issues with just a few clicks.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <i class="fas fa-search-location"></i>
+                    <h4>Track Your Report</h4>
+                    <p>Get a reference number and track progress in real time.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <i class="fas fa-bell"></i>
+                    <h4>Stay Informed</h4>
+                    <p>Receive notices and community safety alerts.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. FEATURE CARDS -->
+        <section class="features-section fade-in">
+            <h2>Everything you need to engage with your municipality</h2>
+            <div class="features-grid">
+                
+                <div class="feature-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>REPORT</h3>
+                    <p>Report potholes, leaks, streetlights and other municipal issues.</p>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>TRACK</h3>
+                    <p>Follow your report from submission to resolution.</p>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-newspaper"></i>
+                    <h3>STAY INFORMED</h3>
+                    <p>Receive notices, service updates and important community information.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. CTA -->
+        <section class="cta-section fade-in">
+            <h2>Have an issue in your community?</h2>
+            <p>Report it. Track it. Stay informed.</p>
+            <a href="reportIncidents.php" class="btn btn-primary">
+                REPORT A FAULT <i class="fas fa-arrow-right" style="margin-left: 10px;"></i>
+            </a>
+        </section>
+
+    </div>
+
+    <!-- ============================================ -->
+    <!-- FOOTER -->
+    <!-- ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <img src="pictures/Screenshot 2026-09-07 at 15.49.44.png" alt="Makhanda Connect Logo" class="brand-logo" style="margin-bottom: 15px;">
+                    <p style="color: #aaa;">Connecting citizens with local government</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <a href="index.php">Home</a>
+                    <a href="reportIncidents.php">Report Fault</a>
+                    <a href="trackTickets.html">Track Tickets</a>
+                    <a href="notices.html">Notices</a>
+                    <a href="contactus.html">Contact Us</a>
+                    <a href="aboutus.html" style="color: var(--accent-orange);">About Us</a>
+                </div>
+                <div>
+                    <h4>Emergency Contacts</h4>
+                    <a href="#"><i class="fas fa-tint"></i> Water: 080 123 4567</a>
+                    <a href="#"><i class="fas fa-bolt"></i> Electricity: 080 765 4321</a>
+                    <a href="#"><i class="fas fa-trash-alt"></i> Sanitation: 080 222 3333</a>
+                    <a href="#"><i class="fas fa-sms"></i> SMS: 31373</a>
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Makana Local Municipality. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- AUTH CHECK & SCROLL ANIMATIONS -->
+    <!-- ============================================ -->
+    
+    <script>
+        // Check if the user is logged in (using the backend)
+        fetch('check_session.php')
+            .then(response => response.text())
+            .then(status => {
+                const authButtons = document.getElementById('auth-buttons');
+                
+                if (status === 'logged_in') {
+                    // User is logged in - Show LOG OUT button
+                    authButtons.innerHTML = `
+                        <a href="backToMenu.php" class="btn btn-primary btn-sm"><i class="fas fa-sign-out-alt"></i> Menu</a>
+                        <a href="logout.php" class="btn btn-primary btn-sm"><i class="fas fa-sign-out-alt"></i> LOG OUT</a>
+                    `;
+                } else {
+                    // User is logged out - Show LOGIN / REGISTER
+                    authButtons.innerHTML = `
+                        <a href="signin.html" class="btn btn-outline btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+                        <a href="UserRegform.html" class="btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> Register</a>
+                    `;
+                }
+            });
+    </script>
+
+    <script>
+        // Subtle fade-in scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeEls = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeEls.forEach(el => observer.observe(el));
+        });
+    </script>
+
+</body>
+</html>

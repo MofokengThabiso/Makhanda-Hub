@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast - MakhandaHub</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* ============================================
+           WEATHER DASHBOARD - CLEAN
+           ============================================ */
+        .weather-container {
+            max-width: 1300px; /* Wide, centered layout */
+            margin: 0 auto;
+            padding: 30px 24px 50px;
+        }
+
+        .weather-header {
+            margin-bottom: 25px;
+        }
+
+        .weather-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .weather-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        /* ============================================
+           CURRENT WEATHER - LARGE BACKGROUND
+           ============================================ */
+        .current-weather {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            border-radius: var(--border-radius-card);
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--glow-orange-soft);
+            margin-bottom: 30px;
+            background-color: var(--bg-light);
+        }
+
+        .current-weather-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            /* Added to ensure it zooms */
+            animation: kenBurns 20s ease-in-out infinite alternate;
+        }
+
+        .current-weather-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 40%, rgba(0, 0, 0, 0.3) 100%);
+            z-index: 2;
+        }
+
+        .current-content {
+            position: relative;
+            z-index: 3;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .current-left {
+            text-align: left;
+        }
+
+        .current-temp {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .current-cond {
+            color: #ddd;
+            font-size: 1.2rem;
+            margin-top: 5px;
+            text-transform: capitalize;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .current-details {
+            text-align: right;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .current-details h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .current-details p {
+            margin-bottom: 5px;
+        }
+
+        .last-updated {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        /* ============================================
+           KEN BURNS EFFECT - Applied to all images
+           ============================================ */
+        @keyframes kenBurns {
+            0% {
+                transform: scale(1) translate(0, 0);
+            }
+            100% {
+                transform: scale(1.15) translate(2%, -2%);
+            }
+        }
+
+        /* ============================================
+           7-DAY FORECAST - 7 ACROSS
+           ============================================ */
+        .forecast-title {
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-left: 4px solid var(--accent-orange);
+            padding-left: 10px;
+        }
+
+        .forecast-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .forecast-card {
+            position: relative;
+            height: 220px;
+            border-radius: var(--border-radius-card);
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            transition: border var(--transition), box-shadow var(--transition), transform var(--transition);
+        }
+
+        .forecast-card:hover {
+            border-color: var(--accent-orange);
+            transform: translateY(-4px);
+            box-shadow: var(--glow-orange-soft);
+        }
+
+        /* THE ZOOM EFFECT */
+        .forecast-img-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            animation: kenBurns 15s ease-in-out infinite alternate;
+        }
+
+        .forecast-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.4) 60%);
+            z-index: 2;
+        }
+
+        .forecast-content {
+            position: relative;
+            z-index: 3;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .forecast-card h4 {
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .forecast-card .temp {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .forecast-card .desc {
+            color: #ddd;
+            font-size: 0.8rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Make Today stand out */
+        .forecast-card.today {
+            border: 2px solid var(--accent-orange);
+            box-shadow: 0 0 20px rgba(204, 85, 0, 0.3);
+        }
+
+        .forecast-card.today h4 {
+            font-size: 1.2rem;
+            color: var(--accent-orange);
+        }
+
+        .forecast-card.today .forecast-overlay {
+            background: linear-gradient(to top, rgba(204, 85, 0, 0.3) 0%, rgba(0, 0, 0, 0.4) 60%);
+        }
+
+        /* ============================================
+           LOADING & ERROR STATES
+           ============================================ */
+        .state-message {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-muted);
+        }
+
+        .state-message i {
+            font-size: 3rem;
+            color: var(--accent-orange);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .state-message h3 {
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 1200px) {
+            .forecast-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .current-weather {
+                height: auto;
+                min-height: 250px;
+            }
+            .current-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            .current-details {
+                text-align: center;
+            }
+            .forecast-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .forecast-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="top-header">
+        <div class="brand">
+            <img src="pictures/Screenshot 2026-09-07 at 15.49.44.png" alt="Makhanda Connect Logo" class="brand-logo">
+            <span>MAKHANDA CONNECT</span>
+        </div>
+      
+        <div class="auth-buttons" id="auth-buttons">
+            <a href="signin.html" class="btn btn-outline btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="UserRegform.html" class="btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> Register</a>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+        <a href="index.php">Home</a>
+        <a href="reportIncidents.html">Report Fault</a>
+        <a href="displayReports.php">Track Tickets</a>
+        <a href="notices.html">Notices</a>
+        <a href="weather.html" class="active">Weather</a>
+        <a href="wardinfo.html">Wards</a>
+        <a href="wardsummary.php">Ward Summary</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="aboutus.html">About Us</a>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container weather-container">
+        
+        <!-- 1. LOADING STATE -->
+        <div id="loading" class="state-message">
+            <i class="fas fa-sync-alt fa-spin"></i>
+            <h3>Fetching Weather Data...</h3>
+            <p>Please wait while we get the latest conditions for Makhanda.</p>
+        </div>
+
+        <!-- 2. ERROR STATE -->
+        <div id="error-message" class="state-message" style="display: none;">
+            <i class="fas fa-exclamation-circle"></i>
+            <h3>Weather data is temporarily unavailable.</h3>
+            <p>Please try again in a moment.</p>
+            <button onclick="fetchWeather()" class="btn btn-primary" style="margin-top: 20px;">Try Again</button>
+        </div>
+
+        <!-- 3. WEATHER CONTENT -->
+        <div id="weather-content" style="display: none;">
+            
+            <div class="weather-header">
+                <h2>Makhanda Weather Dashboard</h2>
+                <p>Real-time conditions for Makhanda, Eastern Cape</p>
+            </div>
+
+            <!-- CURRENT WEATHER -->
+            <div class="current-weather">
+                <div class="current-weather-bg" id="current-bg-image"></div>
+                <div class="current-weather-overlay"></div>
+
+                <div class="current-content">
+                    <div class="current-left">
+                        <div class="current-temp" id="current-temp">--°</div>
+                        <div class="current-cond" id="current-cond">Loading...</div>
+                    </div>
+
+                    <div class="current-details">
+                        <h3>Makhanda</h3>
+                        <p id="current-humidity"><strong>Humidity:</strong> --%</p>
+                        <p id="current-wind"><strong>Wind:</strong> -- km/h</p>
+                        <p id="current-feels"><strong>Feels like:</strong> --°</p>
+                        <div class="last-updated" id="last-updated">Last updated: --:--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7-DAY FORECAST -->
+            <h3 class="forecast-title">7-Day Forecast</h3>
+            <div class="forecast-grid" id="forecast-container"></div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <img src="pictures/Screenshot 2026-09-07 at 15.49.44.png" alt="Makhanda Connect Logo" class="brand-logo" style="margin-bottom: 15px;">
+                    <p style="color: #aaa;">Connecting citizens with local government</p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <a href="index.php">Home</a>
+                    <a href="reportIncidents.html">Report Fault</a>
+                    <a href="displayReports.php">Track Tickets</a>
+                    <a href="notices.html">Notices</a>
+                    <a href="weather.html" style="color: var(--accent-orange);">Weather</a>
+                </div>
+                <div>
+                    <h3>Emergency Contacts</h3>
+                    <a href="#"><i class="fas fa-tint"></i> Water: 080 123 4567</a>
+                    <a href="#"><i class="fas fa-bolt"></i> Electricity: 080 765 4321</a>
+                    <a href="#"><i class="fas fa-trash-alt"></i> Sanitation: 080 222 3333</a>
+                    <a href="#"><i class="fas fa-sms"></i> SMS: 31373</a>
+                </div>
+                <div>
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Makana Local Municipality. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+
+    <script>
+        // ============================================
+        // WEATHER MAPPING & LOGIC
+        // ============================================
+        
+        // Map weather codes to images
+        function getWeatherImagePath(code) {
+            if (code === 0) return 'pictures/weather-sunny.jpeg';
+            if (code === 1 || code === 2) return 'pictures/weather-partly-cloudy.jpeg';
+            if (code === 3) return 'pictures/weather-overcast.jpeg';
+            if (code >= 45 && code <= 48) return 'pictures/weather-cloudy.jpeg';
+            if (code >= 51 && code <= 67) return 'pictures/weather-rain.jpeg';
+            if (code >= 71 && code <= 77) return 'pictures/weather-cloudy.jpeg';
+            if (code >= 80 && code <= 82) return 'pictures/weather-showers.jpeg';
+            if (code >= 95) return 'pictures/weather-storm.jpeg';
+            return 'pictures/weather-partly-cloudy.jpeg';
+        }
+
+        // Map weather codes to text descriptions
+        function getWeatherDescription(code) {
+            if (code === 0) return 'Sunny';
+            if (code === 1 || code === 2) return 'Partly Cloudy';
+            if (code === 3) return 'Overcast';
+            if (code >= 45 && code <= 48) return 'Foggy';
+            if (code >= 51 && code <= 57) return 'Drizzle';
+            if (code >= 61 && code <= 67) return 'Rainy';
+            if (code >= 71 && code <= 77) return 'Snowy';
+            if (code >= 80 && code <= 82) return 'Rain Showers';
+            if (code >= 95) return 'Thunderstorm';
+            return 'Unknown';
+        }
+
+        // Helper for CSS background
+        function getWeatherBackground(code) {
+            return 'url("' + getWeatherImagePath(code) + '")';
+        }
+
+        // Get Day Name
+        function getDayName(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('en-US', { weekday: 'long' });
+        }
+
+        async function fetchWeather() {
+            const loading = document.getElementById('loading');
+            const errorMsg = document.getElementById('error-message');
+            const content = document.getElementById('weather-content');
+
+            // Show loading, hide others
+            loading.style.display = 'block';
+            errorMsg.style.display = 'none';
+            content.style.display = 'none';
+
+            // Coordinates for Makhanda
+            const lat = -33.3167;
+            const lon = 26.5333;
+
+            // Open-Meteo API
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Africa%2FJohannesburg`;
+
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+
+                // --- 1. CURRENT WEATHER ---
+                const currCode = data.current.weather_code;
+                const currTemp = Math.round(data.current.temperature_2m);
+                const currCond = getWeatherDescription(currCode);
+
+                // Update text
+                document.getElementById('current-temp').textContent = currTemp + '°';
+                document.getElementById('current-cond').textContent = currCond;
+                document.getElementById('current-humidity').innerHTML = '<strong>Humidity:</strong> ' + data.current.relative_humidity_2m + '%';
+                document.getElementById('current-wind').innerHTML = '<strong>Wind:</strong> ' + Math.round(data.current.wind_speed_10m) + ' km/h';
+                document.getElementById('current-feels').innerHTML = '<strong>Feels like:</strong> ' + Math.round(data.current.apparent_temperature) + '°';
+                
+                // Update background
+                document.getElementById('current-bg-image').style.backgroundImage = getWeatherBackground(currCode);
+
+                // Update Last Updated time
+                const now = new Date();
+                document.getElementById('last-updated').textContent = 'Last updated: ' + now.toLocaleTimeString();
+
+                // --- 2. 7-DAY FORECAST ---
+                const forecastContainer = document.getElementById('forecast-container');
+                forecastContainer.innerHTML = '';
+
+                for (let i = 0; i < data.daily.time.length; i++) {
+                    const dayData = data.daily.time[i];
+                    const weatherCode = data.daily.weather_code[i];
+                    const maxTemp = Math.round(data.daily.temperature_2m_max[i]);
+                    const minTemp = Math.round(data.daily.temperature_2m_min[i]);
+                    
+                    const card = document.createElement('div');
+                    card.className = 'forecast-card' + (i === 0 ? ' today' : '');
+                    card.innerHTML = `
+                        <div class="forecast-img-bg" style="background-image: url('${getWeatherImagePath(weatherCode)}');"></div>
+                        <div class="forecast-overlay"></div>
+                        <div class="forecast-content">
+                            <h4>${i === 0 ? 'Today' : getDayName(dayData)}</h4>
+                            <div class="temp">${maxTemp}° / ${minTemp}°</div>
+                            <div class="desc">${getWeatherDescription(weatherCode)}</div>
+                        </div>
+                    `;
+                    forecastContainer.appendChild(card);
+                }
+
+                // Hide loading, show content
+                loading.style.display = 'none';
+                content.style.display = 'block';
+
+            } catch (error) {
+                console.error('Error fetching weather:', error);
+                
+                // Show error message
+                loading.style.display = 'none';
+                content.style.display = 'none';
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        // Run on load
+        document.addEventListener('DOMContentLoaded', fetchWeather);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - MakhandaHub</title>
+    
+    <!-- Link to style.css -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ============================================ -->
+    <!-- HEADER -->
+    <!-- ============================================ -->
+    <header class="top-header">
+        <div class="brand">
+            <img src="pictures/Screenshot 2026-09-07 at 15.49.44.png" alt="Makhanda Connect Logo" class="brand-logo">
+            <span>MAKHANDAHUB</span>
+        </div>
+      
+        <div id="google_translate_element"></div> 
+    <script type="text/javascript"> 
+
+    function googleTranslateElementInit() { 
+      new google.translate.TranslateElement({ 
+        pageLanguage: 'en', 
+        // 'xh' is the language code for isiXhosa 
+        includedLanguages: 'en,xh,af',  
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay: false 
+      }, 'google_translate_element'); 
+    } 
+    </script> 
+     <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+        <div class="auth-buttons" id="auth-buttons">
+            <!-- Default content, replaced by JavaScript -->
+            <a href="signin.html" class="btn btn-outline btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="UserRegform.html" class="btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> Register</a>
+        </div>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- NAVIGATION BAR -->
+    <!-- ============================================ -->
+    <nav class="main-nav">
+        <a href="index.php">Home</a>
+        <a href="reportIncidents.php">Report Fault</a>
+        <a href="displayReports.php">Track Tickets</a>
+        <a href="notices.html">Notices</a>
+        <a href="wardinfo.html">Wards</a>
+        <a href="wardsummary.php">Ward Summary</a>
+        <a href="contactus.html" class="active">Contact Us</a>
+        <a href="aboutus.html">About Us</a>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- MAIN CONTENT -->
+    <!-- ============================================ -->
+    <div class="container report-page">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.php">Home</a> <span>/</span> <span style="color: var(--text-muted);">Contact Us</span>
+        </div>
+
+        <!-- Page Heading -->
+        <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 8px;">Contact Us</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem;">
+            Have a question, concern, or need assistance? Get in touch with us using the information below.
+        </p>
+
+        <!-- Two-column layout -->
+        <div class="report-grid">
+            
+            <!-- LEFT COLUMN: FORM -->
+            <div class="report-form">
+                <h3 style="margin-bottom: 20px; color: var(--text-dark);">Send us a Message</h3>
+                
+                <form action="contactus.php" method="POST">
+                    <div class="form-group">
+                        <label for="name">Full Name <span style="color: var(--accent-orange);">*</span></label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address <span style="color: var(--accent-orange);">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject <span style="color: var(--accent-orange);">*</span></label>
+                        <input type="text" id="subject" name="subject" placeholder="What is this about?" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message <span style="color: var(--accent-orange);">*</span></label>
+                        <textarea id="message" name="message" rows="6" placeholder="Write your message here..." required></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="btn btn-outline"><i class="fas fa-undo"></i> Clear</button>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- RIGHT COLUMN: INFORMATION -->
+            <div>
+
+                <!-- Get In Touch -->
+                <div class="panel">
+                    <h4><i class="fas fa-map-marker-alt"></i> Get In Touch</h4>
+                    
+                    <p style="color: var(--text-muted); margin-bottom: 10px;">
+                        <strong style="color: var(--text-dark);">Address:</strong><br>
+                        Makhanda, Eastern Cape, South Africa
+                    </p>
+
+                    <p style="color: var(--text-muted); margin-bottom: 10px;">
+                        <strong style="color: var(--text-dark);">Phone:</strong><br>
+                        <a href="tel:+27460000000" style="color: var(--accent-orange);">046 000 0000</a>
+                    </p>
+
+                    <p style="color: var(--text-muted);">
+                        <strong style="color: var(--text-dark);">Email:</strong><br>
+                        <a href="mailto:info@makhandahub.co.za" style="color: var(--accent-orange);">
+                            info@makhandahub.co.za
+                        </a>
+                    </p>
+                </div>
+
+                <!-- Emergency Contacts -->
+                <div class="panel emergency-contact">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Emergency Contacts</h4>
+                    
+                    <p style="color: var(--text-muted); margin-bottom: 10px;"><strong style="color: var(--text-dark);">Police:</strong> 10111</p>
+                    <p style="color: var(--text-muted); margin-bottom: 10px;"><strong style="color: var(--text-dark);">Emergency:</strong> 112</p>
+                    <p style="color: var(--text-muted); margin-bottom: 10px;"><strong style="color: var(--text-dark);">Hitec Security:</strong> 046 636 1660</p>
+                    <p style="color: var(--text-muted);"><strong style="color: var(--text-dark);">All Secure Security:</strong> 046 311 4595</p>
+                </div>
+
+            </div>
+            <!-- end right column -->
+
+        </div>
+        <!-- end report-grid -->
+
+    </div>
+    <!-- end container -->
+
+    <!-- ============================================ -->
+    <!-- FOOTER -->
+    <!-- ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <img src="pictures/Screenshot 2026-09-07 at 15.49.44.png" alt="Makhanda Connect Logo" class="brand-logo" style="margin-bottom: 15px;">
+                    <p style="color: #aaa;">2026 Makhana Local Municipality. All rights reserved</p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <a href="index.php">Home</a>
+                    <a href="reportIncidents.html">Report Fault</a>
+                    <a href="displayReports.php">Track Tickets</a>
+                    <a href="notices.html">Notices</a>
+                    <a href="contactus.html">Contact Us</a>
+                </div>
+                <div>
+                    <h3>Emergency Contacts</h3>
+                    <a href="#"><i class="fas fa-tint"></i> Water: 080 123 4567</a>
+                    <a href="#"><i class="fas fa-bolt"></i> Electricity: 080 765 4321</a>
+                    <a href="#"><i class="fas fa-trash-alt"></i> Sanitation: 080 222 3333</a>
+                    <a href="#"><i class="fas fa-sms"></i> SMS: 31373</a>
+                </div>
+                <div>
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 MakhandaHub. All Rights Reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- AUTH CHECK (Uses check_session.php) -->
+    <!-- ============================================ -->
+    <script>
+        // Check if the user is logged in (using the backend)
+        fetch('check_session.php')
+            .then(response => response.text())
+            .then(status => {
+                const authButtons = document.getElementById('auth-buttons');
+                
+                if (status === 'logged_in') {
+                    // User is logged in - Show LOG OUT button
+                    authButtons.innerHTML = `
+                        <a href="backToMenu.php" class="btn btn-primary btn-sm"><i class="fas fa-sign-out-alt"></i> Menu</a>
+                        <a href="logout.php" class="btn btn-primary btn-sm"><i class="fas fa-sign-out-alt"></i> LOG OUT</a>
+                    `;
+                } else {
+                    // User is logged out - Show LOGIN / REGISTER
+                    authButtons.innerHTML = `
+                        <a href="signin.html" class="btn btn-outline btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+                        <a href="UserRegform.html" class="btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> Register</a>
+                    `;
+                }
+            });
+    </script>
+
+</body>
+</html>

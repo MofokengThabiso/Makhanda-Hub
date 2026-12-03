@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Load Shedding Schedule Update - Makhanda News</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        .article-container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 40px 24px 60px;
+        }
+
+        .article-hero {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: var(--border-radius-card);
+            overflow: hidden;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--glow-orange-soft);
+        }
+
+        .article-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .article-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 60%);
+        }
+
+        .article-category-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #ffd700;
+            color: #000;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .article-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .article-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            align-items: center;
+        }
+
+        .article-meta i {
+            color: var(--accent-orange);
+            margin-right: 6px;
+        }
+
+        .article-meta strong {
+            color: var(--accent-orange);
+        }
+
+        .article-body {
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .article-body p {
+            margin-bottom: 22px;
+            color: #d0d0d0;
+        }
+
+        .article-body h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-top: 40px;
+            margin-bottom: 18px;
+            border-left: 4px solid var(--accent-orange);
+            padding-left: 12px;
+        }
+
+        .article-body strong {
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .article-lead {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            border-left: 3px solid var(--accent-orange);
+            padding-left: 18px;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-light);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 25px 0;
+        }
+
+        .schedule-table th, .schedule-table td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-dark);
+        }
+
+        .schedule-table th {
+            background: var(--bg-gray);
+            color: var(--accent-orange);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .schedule-table tr:hover {
+            background: rgba(204, 85, 0, 0.05);
+        }
+
+        .alert-box {
+            background: rgba(255, 215, 0, 0.1);
+            border-left: 4px solid #ffd700;
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin: 25px 0;
+        }
+
+        .alert-box strong {
+            color: #ffd700;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .alert-box p {
+            margin: 0 !important;
+            color: #d0d0d0 !important;
+            font-size: 1rem;
+        }
+
+        .related-section {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .related-section h3 {
+            color: var(--text-dark);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        .related-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .related-list a {
+            color: var(--text-muted);
+            font-size: 1rem;
+            text-decoration: none;
+            padding: 12px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .related-list a:hover {
+            color: var(--text-dark);
+            border-color: var(--accent-orange);
+            background: rgba(204, 85, 0, 0.05);
+            transform: translateX(5px);
+        }
+
+        .related-list a i {
+            color: var(--accent-orange);
+        }
+
+        @media (max-width: 700px) {
+            .article-header h1 { font-size: 1.8rem; }
+            .article-hero { height: 250px; }
+            .article-body { font-size: 1rem; }
+            .schedule-table th, .schedule-table td { padding: 10px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="top-header">
+        <div class="brand">
+            <img src="pictures/Screenshot 2026-09-07 at 15.49.44.png" alt="Makhanda Connect Logo" class="brand-logo">
+            <span>MAKHANDAHUB</span>
+        </div>
+       
+        <div class="auth-buttons">
+            <a href="signin.html" class="btn btn-outline btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="UserRegform.html" class="btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> Register</a>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+        <a href="index.php">Home</a>
+        <a href="reportIncidents.php">Report Fault</a>
+        <a href="displayReports.php">Track Tickets</a>
+        <a href="notices.html" class="active">Notices</a>
+        <a href="wardinfo.html">Wards</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="aboutus.html">About Us</a>
+    </nav>
+
+    <!-- ARTICLE -->
+    <div class="article-container">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.php">Home</a> <span>/</span>
+            <a href="notices.html">Notices</a> <span>/</span>
+            <span style="color: var(--text-muted);">Load Shedding Update</span>
+        </div>
+
+        <!-- Hero Image -->
+        <div class="article-hero">
+            <img src="pictures/Eskom is pleased to announce that loadshedding will be reduced to Stage 2 at 12_00 today and will be suspended at 05_00 on Friday as generating capacity sufficiently recover___This has been made….jpeg" alt="Load Shedding">
+            <div class="article-hero-overlay"></div>
+            <span class="article-category-badge">Electricity</span>
+        </div>
+
+        <!-- Article Header -->
+        <div class="article-header">
+            <h1>Eskom Confirms Adjusted Load Shedding Schedule as Grid Stabilises</h1>
+            <div class="article-meta">
+                <span><i class="fas fa-user-circle"></i> By <strong>Makhanda Connect Newsroom</strong></span>
+                <span><i class="far fa-calendar-alt"></i> 05 September 2026</span>
+                <span><i class="far fa-clock"></i> 3 min read</span>
+            </div>
+        </div>
+
+        <!-- Article Body -->
+        <div class="article-body">
+
+            <p class="article-lead">
+                Eskom has announced a revised load shedding schedule for the coming week, citing a modest recovery in generating capacity across several of its aging power stations. The power utility has confirmed that the national grid has stabilised enough to reduce the current stage.
+            </p>
+
+            <p>
+                The schedule change comes after weeks of sustained pressure on the national grid, driven by unplanned breakdowns at several coal-fired power stations and delayed returns from scheduled maintenance. According to Eskom's latest system update, some generating units have now successfully returned to service, providing temporary relief.
+            </p>
+
+            <div class="alert-box">
+                <strong><i class="fas fa-exclamation-triangle"></i> Updated Schedule</strong>
+                <p>Load shedding will be reduced to <strong>Stage 2</strong> from 12:00 today and will be fully suspended at <strong>05:00 on Friday</strong>.</p>
+            </div>
+
+            <h2>What This Means for Makhanda</h2>
+
+            <p>
+                For residents and businesses in Makhanda, the adjustment means fewer daily outages. However, the Makana Local Municipality has cautioned that the situation remains fragile and that further schedule changes could occur at short notice if grid conditions deteriorate.
+            </p>
+
+            <h2>Expected Outage Slots</h2>
+
+            <p>
+                Below is the provisional schedule for the coming week. All times are subject to change.
+            </p>
+
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Stage</th>
+                        <th>Morning Slot</th>
+                        <th>Evening Slot</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Today</td>
+                        <td>Stage 2</td>
+                        <td>—</td>
+                        <td>18:00 – 20:30</td>
+                    </tr>
+                    <tr>
+                        <td>Thursday</td>
+                        <td>Stage 2</td>
+                        <td>06:00 – 08:30</td>
+                        <td>18:00 – 20:30</td>
+                    </tr>
+                    <tr>
+                        <td>Friday</td>
+                        <td>Suspended</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>How Residents Should Prepare</h2>
+
+            <p>
+                While the reduced schedule brings welcome relief, the municipality is urging residents to remain prepared. Essential items such as torches, charged power banks, and non-perishable food are recommended. Those relying on medical equipment should ensure backup power is available.
+            </p>
+
+            <h2>What Happens Next</h2>
+
+            <p>
+                Eskom has indicated that it will continue to monitor grid performance closely and will communicate any further changes through official channels. Residents are encouraged to check the Makana Connect platform and Eskom's official announcements regularly.
+            </p>
+
+            <p>
+                The municipality has reminded citizens that load shedding schedules are indicative and can change with little notice.
+            </p>
+
+        </div>
+
+        <!-- Related Articles -->
+        <div class="related-section">
+            <h3>Related Coverage</h3>
+            <div class="related-list">
+                <a href="news-article.html"><i class="fas fa-water"></i> Planned Water Maintenance: What You Need to Know</a>
+                <a href="#"><i class="fas fa-road"></i> High Street Closure Extended by Two Days</a>
+                <a href="#"><i class="fas fa-shield-alt"></i> Fire Safety Awareness Campaign Launches Across Makhanda</a>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <div style="margin-top: 40px;">
+            <a href="notices.html" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Back to All Notices</a>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <img src="pictures/Screenshot 2026-09-07 at 15.49.44.png" alt="Makhanda Connect Logo" class="brand-logo" style="margin-bottom: 15px;">
+                    <p style="color: #aaa;">Connecting citizens with local government</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <a href="index.php">Home</a>
+                    <a href="reportIncidents.php">Report Fault</a>
+                    <a href="displayReports.php">Track Tickets</a>
+                    <a href="wardinfo.html">Wards</a>
+                    <a href="notices.html">Notices</a>
+                </div>
+                <div>
+                    <h4>Emergency Contacts</h4>
+                    <a href="#"><i class="fas fa-tint"></i> Water: 080 123 4567</a>
+                    <a href="#"><i class="fas fa-bolt"></i> Electricity: 080 765 4321</a>
+                    <a href="#"><i class="fas fa-trash-alt"></i> Sanitation: 080 222 3333</a>
+                    <a href="#"><i class="fas fa-sms"></i> SMS: 31373</a>
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Makana Local Municipality. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

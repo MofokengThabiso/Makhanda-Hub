@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planned Water Maintenance - Makhanda News</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        .article-container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 40px 24px 60px;
+        }
+
+        .article-hero {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: var(--border-radius-card);
+            overflow: hidden;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--glow-orange-soft);
+        }
+
+        .article-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .article-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 60%);
+        }
+
+        .article-category-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--accent-orange);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .article-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .article-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            align-items: center;
+        }
+
+        .article-meta i {
+            color: var(--accent-orange);
+            margin-right: 6px;
+        }
+
+        .article-meta strong {
+            color: var(--accent-orange);
+        }
+
+        .article-body {
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .article-body p {
+            margin-bottom: 22px;
+            color: #d0d0d0;
+        }
+
+        .article-body h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-top: 40px;
+            margin-bottom: 18px;
+            border-left: 4px solid var(--accent-orange);
+            padding-left: 12px;
+        }
+
+        .article-body strong {
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .article-lead {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            border-left: 3px solid var(--accent-orange);
+            padding-left: 18px;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .related-section {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .related-section h3 {
+            color: var(--text-dark);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        .related-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .related-list a {
+            color: var(--text-muted);
+            font-size: 1rem;
+            text-decoration: none;
+            padding: 12px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .related-list a:hover {
+            color: var(--text-dark);
+            border-color: var(--accent-orange);
+            background: rgba(204, 85, 0, 0.05);
+            transform: translateX(5px);
+        }
+
+        .related-list a i {
+            color: var(--accent-orange);
+        }
+
+        @media (max-width: 700px) {
+            .article-header h1 { font-size: 1.8rem; }
+            .article-hero { height: 250px; }
+            .article-body { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="top-header">
+        <div class="brand">
+            <img src="pictures/Screenshot 2026-09-07 at 15.49.44.png" alt="Makhanda Connect Logo" class="brand-logo">
+            <span>MAKHANDAHUB</span>
+        </div>
+       
+        <div class="auth-buttons">
+            <a href="signin.html" class="btn btn-outline btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="UserRegform.html" class="btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> Register</a>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+        <a href="index.php">Home</a>
+        <a href="reportIncidents.php">Report Fault</a>
+        <a href="displayReports.php">Track Tickets</a>
+        <a href="notices.html" class="active">Notices</a>
+        <a href="wardinfo.html">Wards</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="aboutus.html">About Us</a>
+    </nav>
+
+    <!-- ARTICLE -->
+    <div class="article-container">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.php">Home</a> <span>/</span>
+            <a href="notices.html">Notices</a> <span>/</span>
+            <span style="color: var(--text-muted);">Water Maintenance</span>
+        </div>
+
+        <!-- Hero Image -->
+        <div class="article-hero">
+            <img src="pictures/Affordable & Reliable Plumber Services in Hawthorn Woods, IL.jpeg" alt="Water Maintenance">
+            <div class="article-hero-overlay"></div>
+            <span class="article-category-badge">Water</span>
+        </div>
+
+        <!-- Article Header -->
+        <div class="article-header">
+            <h1>Makhanda Residents Brace for Water Interruption as Municipality Announces Major Maintenance</h1>
+            <div class="article-meta">
+                <span><i class="fas fa-user-circle"></i> By <strong>Makhanda Connect Newsroom</strong></span>
+                <span><i class="far fa-calendar-alt"></i> 07 September 2026</span>
+                <span><i class="far fa-clock"></i> 2 min read</span>
+            </div>
+        </div>
+
+        <!-- Article Body -->
+        <div class="article-body">
+
+            <p class="article-lead">
+                Residents of Ward 1 and Ward 2 are being urged to prepare for a temporary water shutdown after the Makana Local Municipality confirmed it will conduct essential maintenance work on the town's aging water infrastructure this week.
+            </p>
+
+            <p>
+                The maintenance, scheduled to begin at <strong>08:00</strong> and last until <strong>16:00</strong>, will see water supply temporarily interrupted across both wards as crews replace critical valves and repair leaking pipelines that have plagued the area for months.
+            </p>
+
+            <h2>Why the Shutdown is Necessary</h2>
+
+            <p>
+                According to municipal engineers, the shutdown is unavoidable. Decades-old infrastructure has reached critical condition, with aging pipelines leading to substantial water loss across the network. The repairs are part of a broader effort to stabilise supply ahead of the warmer months.
+            </p>
+
+            <p>
+                "This is not a decision we take lightly," a municipal spokesperson said. "But without these repairs, residents face the risk of larger, unplanned outages later in the year."
+            </p>
+
+            <h2>What Residents Should Do</h2>
+
+            <p>
+                The municipality has advised all affected residents to <strong>store water in advance</strong> for drinking, cooking, and basic sanitation. Those with medical needs or small children are urged to make arrangements ahead of time.
+            </p>
+
+            <p>
+                Where possible, the municipality says water tankers will be stationed at key points across Wards 1 and 2 to assist vulnerable households.
+            </p>
+
+            <h2>What Happens Next</h2>
+
+            <p>
+                Repairs are expected to be completed by <strong>16:00 on the day</strong>, with normal supply resuming gradually afterward. Residents may notice slight discolouration in the water immediately after the shutdown, which is normal and usually clears within a few hours.
+            </p>
+
+            <p>
+                For further updates, residents are encouraged to monitor the Makana Connect platform and the municipality's official communication channels.
+            </p>
+
+        </div>
+
+        <!-- Related Articles -->
+        <div class="related-section">
+            <h3>Related Coverage</h3>
+            <div class="related-list">
+                <a href="#"><i class="fas fa-water"></i> Municipality Expands Water Reticulation Project</a>
+                <a href="#"><i class="fas fa-bolt"></i> Load Shedding: What to Expect This Week</a>
+                <a href="#"><i class="fas fa-road"></i> High Street Closure Extended by Two Days</a>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <div style="margin-top: 40px;">
+            <a href="notices.html" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Back to All Notices</a>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <img src="pictures/Screenshot 2026-09-07 at 15.49.44.png" alt="Makhanda Connect Logo" class="brand-logo" style="margin-bottom: 15px;">
+                    <p style="color: #aaa;">Connecting citizens with local government</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <a href="index.php">Home</a>
+                    <a href="reportIncidents.php">Report Fault</a>
+                    <a href="displayReports.php">Track Tickets</a>
+                    <a href="wardinfo.html">Wards</a>
+                    <a href="notices.html">Notices</a>
+                </div>
+                <div>
+                    <h4>Emergency Contacts</h4>
+                    <a href="#"><i class="fas fa-tint"></i> Water: 080 123 4567</a>
+                    <a href="#"><i class="fas fa-bolt"></i> Electricity: 080 765 4321</a>
+                    <a href="#"><i class="fas fa-trash-alt"></i> Sanitation: 080 222 3333</a>
+                    <a href="#"><i class="fas fa-sms"></i> SMS: 31373</a>
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Makana Local Municipality. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

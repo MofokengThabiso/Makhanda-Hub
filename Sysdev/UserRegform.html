@@ -1,0 +1,233 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration Form - Makhanda Connect</title> 
+    
+    <!-- Link to style.css -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head> 
+<body> 
+
+    <!-- ============================================ -->
+    <!-- HEADER -->
+    <!-- ============================================ -->
+    <header class="top-header">
+        <div class="brand">
+            <img src="pictures/Screenshot 2026-09-07 at 15.49.44.png" alt="Makhanda Connect Logo" class="brand-logo">
+            <span>MAKHANDAHUB</span>
+        </div>
+       
+          <div id="google_translate_element"></div> 
+    <script type="text/javascript"> 
+
+    function googleTranslateElementInit() { 
+      new google.translate.TranslateElement({ 
+        pageLanguage: 'en', 
+        // 'xh' is the language code for isiXhosa 
+        includedLanguages: 'en,xh,af',  
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay: false 
+      }, 'google_translate_element'); 
+    } 
+    </script> 
+     <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+        <div class="auth-buttons">
+            <a href="signin.html" class="btn btn-outline btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="UserRegform.html" class="btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> Register</a>
+        </div>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- NAVIGATION BAR -->
+    <!-- ============================================ -->
+    <nav class="main-nav">
+        <a href="index.php">Home</a>
+        <a href="reportIncidents.html">Report Fault</a>
+        <a href="displayReports.php">Track Tickets</a>
+        <a href="notices.html">Notices</a>
+        <a href="wardsummary.php">Ward Summary</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="aboutus.html">About Us</a>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- MAIN CONTENT -->
+    <!-- ============================================ -->
+    <div class="container report-page">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.php">Home</a> <span>/</span> <span style="color: var(--text-muted);">User Registration</span>
+        </div>
+
+        <!-- Page Heading -->
+        <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 8px;">Complete User Registration Form</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem;">
+            Please fill in all your details below to create your account.
+        </p>
+
+        <!-- Registration Form -->
+        <div class="report-grid">
+            <div class="report-form">
+                <form action="userreg.php" method="POST" autocomplete="off"> 
+
+                    <!-- ID NUMBER -->
+                    <div class="form-group">
+                        <label for="idnumber">ID Number <span style="color: var(--accent-orange);">*</span></label>
+                        <input type="text" id="idnumber" name="idnumber" maxlength="35" size="20" placeholder="Enter your ID number" required>
+                    </div> 
+
+                    <!-- SURNAME -->
+                    <div class="form-group">
+                        <label for="surname">Surname <span style="color: var(--accent-orange);">*</span></label>
+                        <input type="text" id="surname" name="surname" maxlength="35" size="20" placeholder="Enter your surname" required>
+                    </div> 
+
+                    <!-- FIRST NAME -->
+                    <div class="form-group">
+                        <label for="firstname">First Name <span style="color: var(--accent-orange);">*</span></label>
+                        <input type="text" id="firstname" name="firstname" maxlength="35" size="20" placeholder="Enter your first name" required>
+                    </div> 
+
+                    <!-- GENDER -->
+                    <div class="form-group">
+                        <label>Gender <span style="color: var(--accent-orange);">*</span></label>
+                        <div style="display: flex; gap: 20px; padding-top: 5px;">
+                            <label style="font-weight: 400; color: var(--text-muted); cursor: pointer;">
+                                <input type="radio" name="gender" value="Male" required> Male 
+                            </label>
+                            <label style="font-weight: 400; color: var(--text-muted); cursor: pointer;">
+                                <input type="radio" name="gender" value="Female"> Female 
+                            </label>
+                            <label style="font-weight: 400; color: var(--text-muted); cursor: pointer;">
+                                <input type="radio" name="gender" value="Other"> Other 
+                            </label>
+                        </div>
+                    </div> 
+
+                    <!-- USER ROLE -->
+                    <div class="form-group">
+                        <label for="userrole">User Role <span style="color: var(--accent-orange);">*</span></label>
+                        <select id="userrole" name="userrole" required> 
+                            <option value="">Select role</option> 
+                            <option value="Administrator">Administrator</option> 
+                            <option value="Counsillor">Ward Councillor</option> 
+                            
+                            <option value="Manager">Municipal Manager</option> 
+                            <option value="Resident">Resident</option> 
+                        </select> 
+                    </div> 
+
+                    <!-- USER NAME -->
+                    <div class="form-group">
+                        <label for="username">Username <span style="color: var(--accent-orange);">*</span></label>
+                        <input type="text" id="username" name="username" maxlength="35" size="20" placeholder="Choose a username" required>
+                    </div> 
+
+                    <!-- PASSWORD -->
+                    <div class="form-group">
+                        <label for="pword">Password <span style="color: var(--accent-orange);">*</span></label>
+                        <input type="password" id="pword" name="pword" maxlength="35" size="20" placeholder="Create a password" required>
+                    </div> 
+
+                    <!-- WARD -->
+                    <div class="form-group">
+                        <label for="ward">Ward</label>
+                        <select id="ward" name="ward"> 
+                            <option value="">Select Ward</option> 
+                            <option value="Ward 1">Ward 1</option> 
+                            <option value="Ward 2">Ward 2</option> 
+                            <option value="Ward 3">Ward 3</option> 
+                            <option value="Ward 4">Ward 4</option> 
+                            <option value="Ward 5">Ward 5</option> 
+                            <option value="Ward 6">Ward 6</option> 
+                            <option value="Ward 7">Ward 7</option> 
+                            <option value="Ward 8">Ward 8</option> 
+                            <option value="Ward 9">Ward 9</option> 
+                            <option value="Ward 10">Ward 10</option> 
+                            <option value="Ward 11">Ward 11</option> 
+                            <option value="Ward 12">Ward 12</option> 
+                            <option value="Ward 13">Ward 13</option> 
+                            <option value="Ward 14">Ward 14</option> 
+                        </select> 
+                    </div> 
+
+                    <!-- PHYSICAL ADDRESS -->
+                    <div class="form-group">
+                        <label for="physAddress">Physical Address<span style="color: var(--accent-orange);">*</span></label>
+                        <textarea id="physAddress" rows="4" name="physAddress" placeholder="Enter your residential address" required></textarea>
+                    </div> 
+
+                    <!-- CONTACT -->
+                    <div class="form-group">
+                        <label for="contact">Contact <span style="color: var(--accent-orange);">*</span></label>
+                        <input type="text" id="contact" name="contact" maxlength="10" size="15" placeholder="Enter phone number" required>
+                    </div> 
+
+                    <!-- EMAIL ADDRESS -->
+                    <div class="form-group">
+                        <label for="email">Email Address <span style="color: var(--accent-orange);">*</span></label>
+                        <input type="email" id="email" name="email" maxlength="35" size="20" placeholder="Enter your email" required>
+                    </div> 
+
+                    <!-- BUTTONS -->
+                    <div class="form-actions">
+                        <button type="reset" class="btn btn-outline"><i class="fas fa-undo"></i> Clear Form</button>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-user-check"></i> Create User</button>
+                    </div> 
+                </form> 
+            </div>
+
+            <!-- SIDEBAR PANEL -->
+            <div>
+                <div class="panel">
+                    <h4><i class="fas fa-info-circle"></i> Registration Info</h4>
+                    <p style="color: var(--text-muted); margin-bottom: 12px; font-size: 0.95rem;">
+                        By registering, you will be able to report municipal issues, track your tickets, and stay updated with local notices.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- FOOTER -->
+    <!-- ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <img src="pictures/Screenshot 2026-09-07 at 15.49.44.png" alt="Makhanda Connect Logo" class="brand-logo" style="margin-bottom: 15px;">
+                    <p style="color: #aaa;">2026 Makhana Local Municipality. All rights reserved</p>
+                </div>
+                <div>
+                    <h3>Quick links</h3>
+                    <a href="index.php" style="color: var(--accent-orange);">Home</a>
+                    <a href="reportIncidents.html" style="color: var(--accent-orange);">Report Fault</a>
+                    <a href="displayReports.php" style="color: var(--accent-orange);">Track Tickets</a>
+                    <a href="notices.html" style="color: var(--accent-orange);">Notices</a>
+                </div>
+                <div>
+                    <h3>Emergency Contacts</h3>
+                    <p>Water: 01269018</p>
+                    <p>Electricity: 01269018</p>
+                    <p>Sanitation: 012689018</p>
+                    <p>SMS: 31375</p>
+                </div>
+                <div>
+                    <h3>Follow us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body> 
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notices - MakhandaHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="top-header">
+        <div class="brand">
+            <img src="pictures/Screenshot 2026-09-07 at 15.49.44.png" alt="Makhanda Connect Logo" class="brand-logo">
+            <span>MAKHANDAHUB</span>
+        </div>
+    
+        <div id="google_translate_element"></div>
+        <script type="text/javascript">
+            function googleTranslateElementInit() {
+              new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,xh,af',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay: false
+              }, 'google_translate_element');
+            }
+        </script>
+        <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+        <div class="auth-buttons" id="auth-buttons">
+            <a href="signin.html" class="btn btn-outline btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="UserRegform.html" class="btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> Register</a>
+        </div>
+    </header>
+
+    <!-- ===== NAVIGATION BAR ===== -->
+    <nav class="main-nav">
+        <a href="index.php">Home</a>
+        <a href="reportIncidents.php">Report Fault</a>
+        <a href="displayReports.php">Track Tickets</a>
+        <a href="notices.html" class="active">Notices</a>
+        <a href="wardinfo.html">Wards</a>
+        <a href="wardsummary.php">Ward Summary</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="aboutus.html">About Us</a>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="container report-page">
+
+        <div class="breadcrumb">
+            <a href="index.php">Home</a> <span>/</span> <span style="color: var(--text-muted);">Municipal Notices</span>
+        </div>
+
+        <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 8px;">Municipal Notices</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem;">
+            Stay updated with the latest announcements, service updates, and community alerts.
+        </p>
+
+        <!-- Notices Grid -->
+        <div class="notice-grid" id="noticesGrid">
+
+            <!-- ============================================ -->
+            <!-- STATIC NOTICES (Always displayed) -->
+            <!-- ============================================ -->
+
+            <!-- Notice Card 1: Water -->
+            <div class="notice-card" data-title="Planned Water Maintenance">
+                <div class="notice-image-placeholder">
+                    <img src="pictures/Affordable & Reliable Plumber Services in Hawthorn Woods, IL.jpeg" alt="Water Maintenance Image" class="notice-image">
+                    <div class="notice-overlay">
+                        <span class="notice-category">Water</span>
+                        <span class="notice-date"><i class="far fa-calendar-alt"></i> 07 Sep 2026</span>
+                    </div>
+                </div>
+                <div class="notice-card-body">
+                    <h3>Planned Water Maintenance</h3>
+                    <p>Residents of Ward 1 and Ward 2 are advised that water supply will be temporarily interrupted due to planned maintenance...</p>
+                    <a href="news.html" class="card-link">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Notice Card 2: Electricity -->
+            <div class="notice-card" data-title="Load Shedding Schedule Update">
+                <div class="notice-image-placeholder">
+                    <img src="pictures/Eskom is pleased to announce that loadshedding will be reduced to Stage 2 at 12_00 today and will be suspended at 05_00 on Friday as generating capacity sufficiently recover___This has been made….jpeg" alt="Electricity Image" class="notice-image">
+                    <div class="notice-overlay">
+                        <span class="notice-category electricity">Electricity</span>
+                        <span class="notice-date"><i class="far fa-calendar-alt"></i> 05 Sep 2026</span>
+                    </div>
+                </div>
+                <div class="notice-card-body">
+                    <h3>Load Shedding Schedule Update</h3>
+                    <p>Please take note of the updated load shedding schedule for the upcoming week. The municipality will update this page with any changes...</p>
+                    <a href="news-loadshedding.html" class="card-link">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Notice Card 3: Roads -->
+            <div class="notice-card" data-title="Road Closure: High Street">
+                <div class="notice-image-placeholder">
+                    <img src="pictures/Major town gas mains works will cause four months_.jpeg" alt="Roads Image" class="notice-image">
+                    <div class="notice-overlay">
+                        <span class="notice-category roads">Roads</span>
+                        <span class="notice-date"><i class="far fa-calendar-alt"></i> 02 Sep 2026</span>
+                    </div>
+                </div>
+                <div class="notice-card-body">
+                    <h3>Road Closure: High Street</h3>
+                    <p>High Street will be closed between 08:00 and 16:00 for urgent pothole repairs. Motorists are advised to use alternative routes...</p>
+                    <a href="#" class="card-link">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Notice Card 4: Sanitation -->
+            <div class="notice-card" data-title="Waste Collection Delay">
+                <div class="notice-image-placeholder">
+                    <img src="pictures/Exclusive _ Orthodox Jews trash NYC Sanitation_.jpeg" alt="Sanitation Image" class="notice-image">
+                    <div class="notice-overlay">
+                        <span class="notice-category sanitation">Sanitation</span>
+                        <span class="notice-date"><i class="far fa-calendar-alt"></i> 01 Sep 2026</span>
+                    </div>
+                </div>
+                <div class="notice-card-body">
+                    <h3>Waste Collection Delay</h3>
+                    <p>Due to unforeseen vehicle breakdowns, waste collection in Ward 4 may be delayed by up to 24 hours. Please keep bins out...</p>
+                    <a href="#" class="card-link">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Notice Card 5: Community -->
+            <div class="notice-card" data-title="Community Clean-Up Campaign">
+                <div class="notice-image-placeholder">
+                    <img src="pictures/'Decluttering and cleaning brings a sense of internal order and peace' - psychologist _ The Citizen.jpeg" alt="Community Image" class="notice-image">
+                    <div class="notice-overlay">
+                        <span class="notice-category community">Community</span>
+                        <span class="notice-date"><i class="far fa-calendar-alt"></i> 29 Aug 2026</span>
+                    </div>
+                </div>
+                <div class="notice-card-body">
+                    <h3>Community Clean-Up Campaign</h3>
+                    <p>Join us this Saturday for a community clean-up campaign. Gloves and bags will be provided. Let's work together to keep Makhanda clean!</p>
+                    <a href="#" class="card-link">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Notice Card 6: Safety -->
+            <div class="notice-card" data-title="Fire Safety Awareness">
+                <div class="notice-image-placeholder">
+                    <img src="pictures/Stay Fire Safe with Australian Standards! 🔥.jpeg" alt="Safety Image" class="notice-image">
+                    <div class="notice-overlay">
+                        <span class="notice-category safety">Safety</span>
+                        <span class="notice-date"><i class="far fa-calendar-alt"></i> 25 Aug 2026</span>
+                    </div>
+                </div>
+                <div class="notice-card-body">
+                    <h3>Fire Safety Awareness</h3>
+                    <p>With the dry season approaching, residents are urged to be extra cautious with open flames and ensure their properties are fire-safe...</p>
+                    <a href="#" class="card-link">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <img src="pictures/Screenshot 2026-09-07 at 15.49.44.png" alt="Makhanda Connect Logo" class="brand-logo" style="margin-bottom: 15px;">
+                    <p style="color: #aaa; max-width: 220px;">Connecting citizens with local government</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <a href="index.php">Home</a>
+                    <a href="reportIncidents.php">Report Fault</a>
+                    <a href="displayReports.php">Track Tickets</a>
+                    <a href="notices.html" style="color: var(--accent-orange);">Notices</a>
+                    <a href="contactus.html">Contact Us</a>
+                </div>
+                <div>
+                    <h4>Emergency Contacts</h4>
+                    <a href="#"><i class="fas fa-tint"></i> Water: 080 123 4567</a>
+                    <a href="#"><i class="fas fa-bolt"></i> Electricity: 080 765 4321</a>
+                    <a href="#"><i class="fas fa-trash-alt"></i> Sanitation: 080 222 3333</a>
+                    <a href="#"><i class="fas fa-sms"></i> SMS: 31373</a>
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Makana Local Municipality. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== AUTH + DYNAMIC NOTICES INJECTION ===== -->
+    <script>
+        // ============================================
+        // AUTH CHECK
+        // ============================================
+        fetch('check_session.php')
+            .then(response => response.text())
+            .then(status => {
+                const authButtons = document.getElementById('auth-buttons');
+                if (status === 'logged_in') {
+                    authButtons.innerHTML = `
+                        <a href="backToMenu.php" class="btn btn-primary btn-sm"><i class="fas fa-sign-out-alt"></i> Menu</a>
+                        <a href="logout.php" class="btn btn-primary btn-sm"><i class="fas fa-sign-out-alt"></i> LOG OUT</a>
+                    `;
+                } else {
+                    authButtons.innerHTML = `
+                        <a href="signin.html" class="btn btn-outline btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+                        <a href="UserRegform.html" class="btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> Register</a>
+                    `;
+                }
+            });
+
+        // ============================================
+        // FETCH LIVE NOTICES AND PREPEND THEM
+        // ============================================
+        fetch('getNotices.php')
+            .then(response => response.json())
+            .then(notices => {
+                const grid = document.getElementById('noticesGrid');
+
+                if (Array.isArray(notices) && notices.length > 0) {
+                    // Get existing static titles to avoid duplicates
+                    const existingTitles = new Set();
+                    grid.querySelectorAll('.notice-card').forEach(card => {
+                        const t = card.getAttribute('data-title');
+                        if (t) existingTitles.add(t.trim().toLowerCase());
+                    });
+
+                    // Build live cards and prepend them
+                    const liveCards = [];
+                    notices.forEach(n => {
+                        // Skip if a static card has the same title
+                        if (existingTitles.has((n.title || '').trim().toLowerCase())) return;
+
+                        const categoryClass = (n.category || '').toLowerCase().replace(/\s+/g, '-');
+
+                        const dateObj = new Date(n.date_posted);
+                        const formattedDate = dateObj.toLocaleDateString('en-GB', {
+                            day: '2-digit', month: 'short', year: 'numeric'
+                        });
+
+                        const imgSrc = n.image && n.image !== '' ? n.image : 'pictures/fallback-image.jpg';
+
+                        const shortDesc = n.description.length > 150
+                            ? n.description.substring(0, 150) + '...'
+                            : n.description;
+
+                        const card = document.createElement('div');
+                        card.className = 'notice-card';
+                        card.setAttribute('data-title', n.title);
+                        card.innerHTML = `
+                            <div class="notice-image-placeholder">
+                                <img src="${imgSrc}" alt="${n.title}" class="notice-image">
+                                <div class="notice-overlay">
+                                    <span class="notice-category ${categoryClass}">${n.category}</span>
+                                    <span class="notice-date"><i class="far fa-calendar-alt"></i> ${formattedDate}</span>
+                                </div>
+                            </div>
+                            <div class="notice-card-body">
+                                <h3>${n.title}</h3>
+                                <p>${shortDesc}</p>
+                                <a href="noticeDetails.php?id=${n.notice_id}" class="card-link">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        `;
+                        liveCards.push(card);
+                    });
+
+                    // Prepend all live cards before the static ones
+                    liveCards.reverse().forEach(card => {
+                        grid.insertBefore(card, grid.firstChild);
+                    });
+                }
+            })
+            .catch(err => {
+                console.error('Could not load live notices:', err);
+            });
+    </script>
+
+</body>
+</html>
